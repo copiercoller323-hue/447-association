@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>447 Association — Fans & Partenaires</title>
+<style>
+  :root{
+    --black:#0d0d0d;
+    --red:#b0202e;
+    --gold:#c9a227;
+    --light:#f2efe9;
+    --grey:#4a4a4a;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    background:var(--light);
+    color:var(--black);
+    line-height:1.6;
+  }
+  header{
+    background:var(--black);
+    padding:18px 6vw;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:3px solid var(--gold);
+  }
+  header .logo{
+    color:var(--white);
+    font-weight:800;
+    font-size:22px;
+    letter-spacing:1px;
+  }
+  header .logo span{color:var(--red);}
+  nav a{
+    color:#cfcfcf;
+    text-decoration:none;
+    font-size:13px;
+    margin-left:24px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+  nav a:hover{color:var(--gold);}
+
+  .hero{
+    background:var(--black);
+    color:var(--white);
+    text-align:center;
+    padding:60px 6vw 70px;
+  }
+  .hero h1{
+    font-size:32px;
+    letter-spacing:1px;
+    margin-bottom:10px;
+  }
+  .hero p{
+    color:var(--gold);
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+  }
+
+  main{max-width:960px; margin:0 auto; padding:50px 6vw;}
+
+  section{margin-bottom:60px;}
+  .section-title{
+    font-size:22px;
+    font-weight:800;
+    margin-bottom:6px;
+  }
+  .rule{
+    width:60px;
+    height:4px;
+    background:var(--gold);
+    margin-bottom:24px;
+  }
+  .section-sub{
+    color:var(--grey);
+    font-size:14px;
+    margin-bottom:24px;
+    max-width:640px;
+  }
+
+  /* --- Stats fans --- */
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
+    gap:16px;
+  }
+  .stat-card{
+    background:var(--white);
+    border:1px solid #ddd;
+    border-left:4px solid var(--red);
+    border-radius:6px;
+    padding:20px;
+    text-align:center;
+    position:relative;
+  }
+  .stat-card .platform{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:var(--grey);
+    margin-bottom:8px;
+  }
+  .stat-card .count{
+    font-size:28px;
+    font-weight:800;
+    color:var(--black);
+  }
+  .stat-card input{
+    width:100%;
+    text-align:center;
+    font-size:16px;
+    padding:6px;
+    border:1px solid #ccc;
+    border-radius:4px;
+    margin-top:10px;
+    display:none;
+  }
+  .total-card{
+    background:var(--red);
+    color:var(--white);
+    border-left:none;
+  }
+  .total-card .platform{color:#f3c9ce;}
+  .total-card .count{color:var(--white);}
+
+  .admin-toggle{
+    display:flex;
+    justify-content:flex-end;
+    margin-bottom:14px;
+  }
+  .admin-toggle button{
+    background:none;
+    border:1px solid var(--grey);
+    color:var(--grey);
+    font-size:12px;
+    padding:6px 14px;
+    border-radius:4px;
+    cursor:pointer;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+  .admin-toggle button:hover{border-color:var(--black); color:var(--black);}
+  .admin-actions{
+    display:none;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:16px;
+  }
+  .admin-actions.visible{display:flex;}
+  .btn{
+    border:none;
+    padding:10px 22px;
+    border-radius:4px;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    cursor:pointer;
+  }
+  .btn-primary{background:var(--red); color:var(--white);}
+  .btn-primary:hover{background:#8f1a25;}
+  .btn-secondary{background:none; border:1px solid var(--grey); color:var(--grey);}
+
+  /* --- Formulaire partenaire --- */
+  .form-card{
+    background:var(--white);
+    border:1px solid #ddd;
+    border-radius:8px;
+    padding:30px;
+  }
+  .form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-bottom:16px;
+  }
+  .field{display:flex; flex-direction:column;}
+  .field.full{grid-column:1 / -1;}
+  .field label{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    color:var(--grey);
+    margin-bottom:6px;
+  }
+  .field input, .field select, .field textarea{
+    padding:10px 12px;
+    border:1px solid #ccc;
+    border-radius:4px;
+    font-size:14px;
+    font-family:inherit;
+  }
+  .field textarea{resize:vertical; min-height:90px;}
+  .submit-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:10px;
+  }
+  .confirm-msg{
+    display:none;
+    background:#e9f7ee;
+    border:1px solid #b7e2c4;
+    color:#1e6b39;
+    padding:12px 16px;
+    border-radius:6px;
+    font-size:14px;
+    margin-top:16px;
+  }
+  .confirm-msg.visible{display:block;}
+
+  .submissions{
+    margin-top:30px;
+  }
+  .submissions h3{
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    color:var(--grey);
+    margin-bottom:12px;
+  }
+  .sub-item{
+    background:var(--white);
+    border:1px solid #ddd;
+    border-left:3px solid var(--gold);
+    border-radius:4px;
+    padding:12px 16px;
+    margin-bottom:10px;
+    font-size:13px;
+  }
+  .sub-item .name{font-weight:700;}
+  .sub-item .meta{color:var(--grey); font-size:12px; margin-top:4px;}
+  .empty{color:var(--grey); font-size:13px; font-style:italic;}
+
+  footer{
+    background:var(--black);
+    color:#aaa;
+    text-align:center;
+    padding:24px 6vw;
+    font-size:12px;
+  }
+  footer span{color:var(--gold);}
+
+  @media(max-width:600px){
+    .form-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">447 <span>ASSOCIATION</span></div>
+  <nav>
+    <a href="#partenaires">Partenaires</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Une seule voix, plusieurs styles.</h1>
+  <p>Kinshasa, RDC</p>
+</div>
+
+<main>
+
+  <section id="partenaires">
+    <div class="section-title">Devenir partenaire</div>
+    <div class="rule"></div>
+    <p class="section-sub">Vous souhaitez soutenir le collectif 447 et son prochain EP ? Laissez-nous vos coordonnées, nous revenons vers vous rapidement.</p>
+
+    <div class="form-card">
+      <form id="partnerForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="pf-name">Nom complet</label>
+            <input type="text" id="pf-name" name="name" required placeholder="Votre nom">
+          </div>
+          <div class="field">
+            <label for="pf-company">Entreprise / marque</label>
+            <input type="text" id="pf-company" name="company" placeholder="Nom de l'entreprise (optionnel)">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="pf-email">Email</label>
+            <input type="email" id="pf-email" name="email" required placeholder="nom@exemple.com">
+          </div>
+          <div class="field">
+            <label for="pf-phone">Téléphone</label>
+            <input type="tel" id="pf-phone" name="phone" placeholder="+243 ...">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field full">
+            <label for="pf-tier">Formule qui vous intéresse</label>
+            <select id="pf-tier" name="tier">
+              <option value="A discuter">À discuter</option>
+              <option value="Bronze">Bronze</option>
+              <option value="Argent">Argent</option>
+              <option value="Or">Or</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field full">
+            <label for="pf-message">Message</label>
+            <textarea id="pf-message" name="message" placeholder="Parlez-nous de votre projet de partenariat..."></textarea>
+          </div>
+        </div>
+        <div class="submit-row">
+          <span style="font-size:12px; color:var(--grey);">Réponse sous 48h</span>
+          <button type="submit" class="btn btn-primary">Envoyer la demande</button>
+        </div>
+      </form>
+      <div class="confirm-msg" id="confirmMsg">Merci, votre demande a bien été enregistrée. L'équipe 447 vous recontactera très vite.</div>
+    </div>
+
+    <div class="submissions">
+      <h3>Demandes reçues</h3>
+      <div id="submissionsList"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  447 Association — Kinshasa, RDC · <span>Une seule voix, plusieurs styles.</span>
+</footer>
+
+<script>
+  // --- Partner form ---
+  function loadSubmissions(){
+    const raw = localStorage.getItem('447_partner_submissions');
+    return raw ? JSON.parse(raw) : [];
+  }
+  function saveSubmissions(list){
+    localStorage.setItem('447_partner_submissions', JSON.stringify(list));
+  }
+  function renderSubmissions(){
+    const list = loadSubmissions();
+    const container = document.getElementById('submissionsList');
+    if(list.length === 0){
+      container.innerHTML = '<p class="empty">Aucune demande pour le moment.</p>';
+      return;
+    }
+    container.innerHTML = list.slice().reverse().map(s => `
+      <div class="sub-item">
+        <div class="name">${s.name}${s.company ? ' — ' + s.company : ''}</div>
+        <div class="meta">${s.email}${s.phone ? ' · ' + s.phone : ''} · Formule : ${s.tier} · ${s.date}</div>
+      </div>
+    `).join('');
+  }
+  renderSubmissions();
+
+  // Remplace cette valeur par ton propre endpoint Formspree (voir instructions
+  // fournies avec ce fichier). Tant que ce n'est pas fait, le formulaire
+  // bascule automatiquement sur un email pré-rempli (mailto) en secours.
+  const FORMSPREE_ENDPOINT = "https://formspree.io/f/VOTRE_ID_FORMSPREE";
+  const GMAIL_DEST = "muyajim7@gmail.com"; // adresse de secours pour le mailto
+
+  document.getElementById('partnerForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const entry = {
+      name: document.getElementById('pf-name').value,
+      company: document.getElementById('pf-company').value,
+      email: document.getElementById('pf-email').value,
+      phone: document.getElementById('pf-phone').value,
+      tier: document.getElementById('pf-tier').value,
+      message: document.getElementById('pf-message').value,
+      date: new Date().toLocaleDateString('fr-FR')
+    };
+
+    const list = loadSubmissions();
+    list.push(entry);
+    saveSubmissions(list);
+    renderSubmissions();
+
+    const confirm = document.getElementById('confirmMsg');
+    const formEl = this;
+
+    const showConfirm = () => {
+      formEl.reset();
+      confirm.classList.add('visible');
+      setTimeout(() => confirm.classList.remove('visible'), 5000);
+    };
+
+    if (FORMSPREE_ENDPOINT.includes("VOTRE_ID_FORMSPREE")) {
+      // Formspree pas encore configuré : on ouvre un email pré-rempli en secours.
+      const subject = encodeURIComponent(`Nouvelle demande de partenariat — ${entry.name}`);
+      const body = encodeURIComponent(
+        `Nom: ${entry.name}\nEntreprise: ${entry.company}\nEmail: ${entry.email}\nTéléphone: ${entry.phone}\nFormule: ${entry.tier}\nMessage: ${entry.message}\nDate: ${entry.date}`
+      );
+      window.location.href = `mailto:${GMAIL_DEST}?subject=${subject}&body=${body}`;
+      showConfirm();
+      return;
+    }
+
+    fetch(FORMSPREE_ENDPOINT, {
+      method: "POST",
+      headers: { "Accept": "application/json" },
+      body: new FormData(formEl)
+    })
+    .then(res => {
+      if (res.ok) { showConfirm(); }
+      else { alert("L'envoi a échoué, réessaie ou contacte-nous directement."); }
+    })
+    .catch(() => alert("L'envoi a échoué, réessaie ou contacte-nous directement."));
+  });
+</script>
+
+</body>
+</html>

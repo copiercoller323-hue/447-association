@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>447 Association — Kinshasa</title>
+<style>
+  :root{
+    --black:#0d0d0d;
+    --black-2:#161616;
+    --red:#b0202e;
+    --red-dark:#8f1a25;
+    --gold:#c9a227;
+    --light:#f2efe9;
+    --grey:#4a4a4a;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    background:var(--light);
+    color:var(--black);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:var(--black);
+    padding:16px 6vw;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:3px solid var(--gold);
+  }
+  header .logo{
+    color:var(--white);
+    font-weight:800;
+    font-size:20px;
+    letter-spacing:1px;
+    white-space:nowrap;
+  }
+  header .logo span{color:var(--red);}
+  nav.main-nav{display:flex; align-items:center; gap:22px;}
+  nav.main-nav a{
+    color:#cfcfcf;
+    text-decoration:none;
+    font-size:12.5px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
+  nav.main-nav a:hover{color:var(--gold);}
+  .burger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+  }
+  .burger span{width:24px; height:2px; background:var(--white);}
+
+  @media(max-width:860px){
+    nav.main-nav{
+      position:fixed; top:0; right:-100%;
+      width:70%; max-width:300px; height:100vh;
+      background:var(--black-2);
+      flex-direction:column;
+      align-items:flex-start;
+      padding:90px 30px;
+      gap:26px;
+      transition:right 0.3s ease;
+      border-left:3px solid var(--gold);
+    }
+    nav.main-nav.open{right:0;}
+    nav.main-nav a{font-size:15px;}
+    .burger{display:flex;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:var(--black);
+    color:var(--white);
+    text-align:center;
+    padding:80px 6vw 60px;
+    position:relative;
+  }
+  .hero .tag{
+    color:var(--gold);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    margin-bottom:16px;
+  }
+  .hero h1{
+    font-size:clamp(30px, 6vw, 54px);
+    font-weight:800;
+    letter-spacing:1px;
+    max-width:760px;
+    margin:0 auto 18px;
+  }
+  .hero h1 .accent{color:var(--red);}
+  .hero p.sub{
+    color:#c9c9c9;
+    max-width:560px;
+    margin:0 auto 30px;
+    font-size:15px;
+  }
+  .hero-ctas{display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-bottom:50px;}
+  .btn{
+    border:none;
+    padding:13px 26px;
+    border-radius:4px;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-block;
+  }
+  .btn-primary{background:var(--red); color:var(--white);}
+  .btn-primary:hover{background:var(--red-dark);}
+  .btn-outline{background:none; border:1px solid var(--gold); color:var(--gold);}
+  .btn-outline:hover{background:var(--gold); color:var(--black);}
+
+  .hero-artists{
+    display:flex; justify-content:center; gap:14px; flex-wrap:wrap;
+    margin-bottom:50px;
+  }
+  .avatar-mini{
+    width:56px; height:56px; border-radius:50%;
+    background:var(--red);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:14px; color:var(--white);
+    border:2px solid var(--gold);
+  }
+
+  .hero-video{
+    max-width:700px; margin:0 auto;
+    border:2px solid var(--gold);
+    border-radius:8px;
+    overflow:hidden;
+    background:var(--black-2);
+  }
+  .hero-video .video-wrap{position:relative; padding-bottom:56.25%; height:0;}
+  .hero-video .video-wrap iframe{
+    position:absolute; top:0; left:0; width:100%; height:100%; border:0;
+  }
+  .hero-video .caption{
+    padding:10px 16px; font-size:12px; color:#bbb; text-align:left;
+  }
+
+  /* ---------- Sections ---------- */
+  main{max-width:1080px; margin:0 auto; padding:0 6vw;}
+  section{padding:70px 0;}
+  section:not(:last-child){border-bottom:1px solid #e2ddd1;}
+
+  .section-title{font-size:26px; font-weight:800; margin-bottom:6px;}
+  .rule{width:60px; height:4px; background:var(--gold); margin-bottom:22px;}
+  .section-sub{color:var(--grey); font-size:14.5px; max-width:640px; margin-bottom:34px;}
+
+  /* Qui sommes-nous */
+  .about-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:40px;}
+  @media(max-width:760px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{margin-bottom:14px; font-size:14.5px;}
+  .quote{
+    font-style:italic; color:var(--grey); text-align:center;
+    margin:20px 0; font-size:16px;
+  }
+  .direction-card{
+    background:var(--white); border:1px solid #ddd; border-left:4px solid var(--red);
+    border-radius:6px; padding:24px;
+  }
+  .direction-card h3{font-size:13px; text-transform:uppercase; letter-spacing:1px; color:var(--grey); margin-bottom:14px;}
+  .direction-row{display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #eee; font-size:14px;}
+  .direction-row:last-child{border-bottom:none;}
+  .direction-row .role{color:var(--red); font-weight:700;}
+
+  /* Artistes */
+  .artists-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:20px;
+  }
+  .artist-card{
+    background:var(--white); border:1px solid #ddd; border-radius:8px; overflow:hidden;
+  }
+  .artist-photo{
+    height:180px; background:var(--black);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold); font-size:34px; font-weight:800;
+    position:relative;
+    overflow:hidden;
+  }
+  .artist-photo img{
+    width:100%; height:100%; object-fit:cover; object-position:center;
+  }
+  .artist-photo::after{
+    content:""; position:absolute; bottom:0; left:0; right:0; height:4px; background:var(--red);
+  }
+  .artist-body{padding:16px;}
+  .artist-alias{color:var(--red); font-weight:800; font-size:15px; margin-bottom:2px;}
+  .artist-name{font-size:13px; color:var(--grey); margin-bottom:10px;}
+  .artist-bio{font-size:13px; color:var(--black); margin-bottom:14px;}
+  .artist-links{display:flex; gap:10px;}
+  .artist-links a{
+    font-size:11px; text-transform:uppercase; letter-spacing:0.5px;
+    color:var(--grey); border:1px solid #ccc; padding:5px 10px; border-radius:4px;
+    text-decoration:none;
+  }
+  .artist-links a:hover{border-color:var(--red); color:var(--red);}
+
+  /* Musique */
+  .music-grid{display:grid; grid-template-columns:1fr 1.3fr; gap:36px;}
+  @media(max-width:760px){.music-grid{grid-template-columns:1fr;}}
+  .ep-cover{
+    aspect-ratio:1/1; background:var(--black);
+    border:2px solid var(--gold); border-radius:8px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    color:var(--white); text-align:center;
+  }
+  .ep-cover .num{font-size:52px; font-weight:800; color:var(--red);}
+  .ep-cover .lbl{font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-top:6px;}
+
+  .countdown{display:flex; gap:14px; margin:18px 0 24px;}
+  .countdown .cd-box{
+    background:var(--black); color:var(--white); border-radius:6px;
+    padding:12px 14px; text-align:center; min-width:64px;
+  }
+  .countdown .cd-box .n{font-size:22px; font-weight:800; color:var(--gold);}
+  .countdown .cd-box .l{font-size:10px; text-transform:uppercase; letter-spacing:0.5px; color:#bbb;}
+
+  .tracklist{list-style:none; margin:20px 0;}
+  .tracklist li{
+    display:flex; justify-content:space-between; padding:10px 0;
+    border-bottom:1px solid #e2ddd1; font-size:14px;
+  }
+  .tracklist li .tno{color:var(--grey); margin-right:10px;}
+  .tracklist li .tartist{color:var(--red); font-size:12px;}
+
+  .player-embed{
+    margin-top:10px; border:2px solid var(--gold); border-radius:8px; overflow:hidden;
+    background:var(--black-2);
+  }
+  .player-embed .wrap{position:relative; padding-bottom:56.25%; height:0;}
+  .player-embed .wrap iframe{position:absolute; top:0; left:0; width:100%; height:100%; border:0;}
+  .player-note{font-size:11.5px; color:var(--grey); margin-top:8px;}
+
+  /* Actualités */
+  .news-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:20px;}
+  .news-card{background:var(--white); border:1px solid #ddd; border-radius:8px; padding:20px;}
+  .news-date{font-size:11px; text-transform:uppercase; letter-spacing:0.5px; color:var(--gold); margin-bottom:8px;}
+  .news-title{font-weight:800; font-size:15px; margin-bottom:8px;}
+  .news-excerpt{font-size:13px; color:var(--grey);}
+
+  /* Partenaires */
+  .tiers-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:18px; margin-bottom:36px;}
+  .tier-card{border:1px solid #ddd; border-radius:8px; overflow:hidden; background:var(--white);}
+  .tier-head{padding:18px; text-align:center; color:var(--white); font-weight:800; letter-spacing:1px;}
+  .tier-bronze .tier-head{background:#7a5230;}
+  .tier-argent .tier-head{background:#8a8a8a;}
+  .tier-or .tier-head{background:var(--gold); color:var(--black);}
+  .tier-list{list-style:none; padding:16px 18px; font-size:12.5px; color:var(--black);}
+  .tier-list li{padding:5px 0;}
+
+  .partner-cta{
+    background:var(--black); color:var(--white); border-radius:8px;
+    padding:34px; text-align:center;
+  }
+  .partner-cta p{color:#ccc; margin:10px 0 20px; font-size:14px;}
+
+  /* Contact */
+  .contact-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px;}
+  @media(max-width:760px){.contact-grid{grid-template-columns:1fr;}}
+  .form-card{background:var(--white); border:1px solid #ddd; border-radius:8px; padding:26px;}
+  .field{display:flex; flex-direction:column; margin-bottom:16px;}
+  .field label{font-size:12px; text-transform:uppercase; letter-spacing:0.5px; color:var(--grey); margin-bottom:6px;}
+  .field input, .field textarea{
+    padding:10px 12px; border:1px solid #ccc; border-radius:4px; font-size:14px; font-family:inherit;
+  }
+  .field textarea{min-height:100px; resize:vertical;}
+  .confirm-msg{
+    display:none; background:#e9f7ee; border:1px solid #b7e2c4; color:#1e6b39;
+    padding:12px 16px; border-radius:6px; font-size:13.5px; margin-top:14px;
+  }
+  .confirm-msg.visible{display:block;}
+
+  .social-card{background:var(--black); color:var(--white); border-radius:8px; padding:26px;}
+  .social-card h3{font-size:13px; text-transform:uppercase; letter-spacing:1px; color:var(--gold); margin-bottom:18px;}
+  .social-list{list-style:none;}
+  .social-list li{margin-bottom:14px;}
+  .social-list a{
+    display:flex; justify-content:space-between; align-items:center;
+    text-decoration:none; color:var(--white); font-size:14px;
+    border-bottom:1px solid #333; padding-bottom:10px;
+  }
+  .social-list a span.plat{font-weight:700;}
+  .social-list a span.arrow{color:var(--gold);}
+
+  footer{
+    background:var(--black); color:#aaa; text-align:center;
+    padding:26px 6vw; font-size:12px;
+  }
+  footer span{color:var(--gold);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">447 <span>ASSOCIATION</span></div>
+  <button class="burger" id="burgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="main-nav" id="mainNav">
+    <a href="#accueil">Accueil</a>
+    <a href="#qui-sommes-nous">Qui sommes-nous</a>
+    <a href="#artistes">Les artistes</a>
+    <a href="#musique">Musique</a>
+    <a href="#actualites">Actualités</a>
+    <a href="#partenaires">Partenaires</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- ===================== ACCUEIL ===================== -->
+<section id="accueil" class="hero" style="border-bottom:none; padding-top:80px;">
+  <div class="tag">447 Association · Kinshasa, RDC</div>
+  <h1>Une seule voix, <span class="accent">plusieurs styles.</span></h1>
+  <p class="sub">Collectif de jeunes artistes rap de Kinshasa. sept voix, une identité, un objectif commun : faire rayonner le rap made in Kinshasa.</p>
+
+  <div class="hero-ctas">
+    <a href="#musique" class="btn btn-primary">Découvrir l'EP « 447 »</a>
+    <a href="#partenaires" class="btn btn-outline">Devenir partenaire</a>
+  </div>
+
+  <div class="hero-artists">
+    <div class="avatar-mini">THG</div>
+    <div class="avatar-mini">ADL</div>
+    <div class="avatar-mini">KLM</div>
+    <div class="avatar-mini">MRV</div>
+    <div class="avatar-mini">BIG</div>
+    <div class="avatar-mini">MKX</div>
+    <div class="avatar-mini">KIV</div>
+  </div>
+
+  <div class="hero-video">
+    <div class="video-wrap">
+      <!-- Remplacer VIDEO_ID par l'identifiant YouTube du dernier clip/son -->
+      <iframe src="https://www.youtube.com/embed/RcxCeSO4GzQ" title="Dernier clip 447" allowfullscreen></iframe>
+    </div>
+    <div class="caption">🎬 Dernier clip /</div>
+  </div>
+</section>
+
+<main>
+
+<!-- ===================== QUI SOMMES-NOUS ===================== -->
+<section id="qui-sommes-nous">
+  <div class="section-title">Qui sommes-nous</div>
+  <div class="rule"></div>
+
+  <div class="about-grid">
+    <div>
+      <p>447 Association est un collectif à but non lucratif basé à Kinshasa, dédié à l'accompagnement des jeunes artistes rap congolais. Notre mission est de leur offrir un cadre structuré pour créer, se professionnaliser et se faire connaître, tout en valorisant l'identité et la culture urbaine congolaise.</p>
+      <p>À travers cette initiative, l'association réunit un groupe d'artistes talentueux, chacun porteur d'un style et d'une identité propres, unis autour d'un même objectif : faire rayonner le rap made in Kinshasa.</p>
+      <p class="quote">« Une seule voix, plusieurs styles. »</p>
+    </div>
+
+    <div class="direction-card">
+      <h3>Direction</h3>
+      <div class="direction-row"><span class="role">Président</span><span>JimmyJMT</span></div>
+      <div class="direction-row"><span class="role">Coordination</span><span>JimmyJMT</span></div>
+      <div class="direction-row"><span class="role">Artistes actifs</span><span>7</span></div>
+      <div class="direction-row"><span class="role">Basé à</span><span>Kinshasa, RDC</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LES ARTISTES ===================== -->
+<section id="artistes">
+  <div class="section-title">Les artistes</div>
+  <div class="rule"></div>
+  <p class="section-sub">Six artistes, six univers, un même collectif.</p>
+
+  <div class="artists-grid">
+
+    <div class="artist-card">
+      <div class="artist-photo"><img src="thug-off.jpg" alt="Thug Off"></div>
+      <div class="artist-body">
+        <div class="artist-alias">THUG OFF</div>
+        <div class="artist-name">Gaël Eugène Mabono</div>
+        <p class="artist-bio">Membre du collectif 447, portant une plume affirmée et un flow reconnaissable.</p>
+        <div class="artist-links">
+          <a href="https://www.tiktok.com/@cest_le_thug_off?_r=1&_t=ZS-98L5a58y4xx">TikTok</a>
+          <a href="#">Spotify</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="artist-card">
+      <div class="artist-photo"><img src="adl.jpg" alt="Ady'el (Adl2kin)"></div>
+      <div class="artist-body">
+        <div class="artist-alias">ADL2KIN</div>
+        <div class="artist-name">Ady'el Kayembe Mulumba</div>
+        <p class="artist-bio">Voix montante du collectif, ancré dans l'univers urbain de Kinshasa.</p>
+        <div class="artist-links">
+          <a href="tiktok.com/@adyel047">TikTok</a>
+          <a href="#">Spotify</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="artist-card">
+      <div class="artist-photo"><img src="klm.jpg" alt="KLM"></div>
+      <div class="artist-body">
+        <div class="artist-alias">KLM</div>
+        <div class="artist-name">Marravilha Malika Bayeye</div>
+        <p class="artist-bio">Une plume singulière au sein du collectif 447, entre énergie et authenticité.</p>
+        <div class="artist-links">
+          <a href="https://www.tiktok.com/@447_klm?_r=1&_t=ZS-98Hfa67pCkS">TikTok</a>
+          <a href="#">Spotify</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="artist-card">
+      <div class="artist-photo"><img src="mrv-flex.jpg" alt="Mrv_Flex"></div>
+      <div class="artist-body">
+        <div class="artist-alias">MRV_FLEX</div>
+        <div class="artist-name">Marvin Kitenge Mukonkole</div>
+        <p class="artist-bio">Style affirmé et présence scénique, pilier du collectif 447.</p>
+        <div class="artist-links">
+          <a href="https://www.tiktok.com/@marvin_off456?_r=1&_t=ZS-98HgdoRktYz">TikTok</a>
+          <a href="#">Spotify</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="artist-card">
+      <div class="artist-photo"><img src="big-belly.jpg" alt="Big Belly"></div>
+      <div class="artist-body">
+        <div class="artist-alias">BIG BELLY</div>
+        <div class="artist-name">Dan Zima Mugumo</div>
+        <p class="artist-bio">« L'odeur de la cali » — une signature unique dans le paysage rap de Kinshasa.</p>
+        <div class="artist-links">
+          <a href="https://www.tiktok.com/@the.big.belly?_r=1&_t=ZS-98HgHII0JVZ">TikTok</a>
+          <a href="#">Spotify</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="artist-card">
+      <div class="artist-photo"><img src="mkx.jpg" alt="MKX"></div>
+      <div class="artist-body">
+        <div class="artist-alias">MKX</div>
+        <div class="artist-name">Alvin Kalenda Mukendi</div>
+        <p class="artist-bio">Nouvelle génération du collectif, entre créativité et rigueur d'écriture.</p>
+        <div class="artist-links">
+          <a href="https://www.tiktok.com/@mkx7620?_r=1&_t=ZS-98JNkLzETzQ">TikTok</a>
+          <a href="#">Spotify</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="artist-card">
+      <div class="artist-photo"><img src="king-van.jpg" alt="KingVan"></div>
+      <div class="artist-body">
+        <div class="artist-alias">KINGVAN</div>
+        <div class="artist-name">Evan Mulopo Kazadi</div>
+        <p class="artist-bio">Nouveau venu du collectif 447, une présence naturelle et un flow prometteur.</p>
+        <div class="artist-links">
+          <a href="https://www.tiktok.com/@kingvan802?_r=1&_t=ZS-98HfxPOjJlY">TikTok</a>
+          <a href="#">Spotify</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== MUSIQUE / PROJETS ===================== -->
+<section id="musique">
+  <div class="section-title">Musique &amp; projets</div>
+  <div class="rule"></div>
+  <p class="section-sub">Le premier EP collectif du groupe, actuellement en préparation.</p>
+
+  <div class="music-grid">
+    <div>
+      <div class="ep-cover">
+        <div class="num">447</div>
+        <div class="lbl">EP Collectif</div>
+      </div>
+
+      <div id="countdown" class="countdown">
+        <div class="cd-box"><div class="n" id="cd-days">--</div><div class="l">Jours</div></div>
+        <div class="cd-box"><div class="n" id="cd-hours">--</div><div class="l">Heures</div></div>
+        <div class="cd-box"><div class="n" id="cd-mins">--</div><div class="l">Min</div></div>
+        <div class="cd-box"><div class="n" id="cd-secs">--</div><div class="l">Sec</div></div>
+      </div>
+      <p class="player-note">⏳ .</p>
+    </div>
+
+    <div>
+      <ol class="tracklist">
+        <li><span><span class="tno">01</span>Intro 447</span><span class="tartist">Collectif</span></li>
+        <li><span><span class="tno">02</span>Titre solo</span><span class="tartist">Thug Off</span></li>
+        <li><span><span class="tno">03</span>Titre solo</span><span class="tartist">Adl2kin</span></li>
+        <li><span><span class="tno">04</span>Titre solo</span><span class="tartist">KLM</span></li>
+        <li><span><span class="tno">05</span>Titre solo</span><span class="tartist">Mrv_Flex</span></li>
+        <li><span><span class="tno">06</span>Titre solo</span><span class="tartist">Big Belly</span></li>
+        <li><span><span class="tno">07</span>Titre solo</span><span class="tartist">MKX</span></li>
+        <li><span><span class="tno">08</span>447 (Posse Cut)</span><span class="tartist">Collectif</span></li>
+      </ol>
+
+      <div class="player-embed">
+        <div class="wrap">
+          <!-- Remplacer par l'iframe d'intégration Spotify (album/playlist) une fois l'EP publié -->
+          <iframe src="https://open.spotify.com/embed/album/PLACEHOLDER" title="Player Spotify EP 447"></iframe>
+        </div>
+      </div>
+      <p class="player-note">🎧 Player Spotify —.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ACTUALITÉS ===================== -->
+<section id="actualites">
+  <div class="section-title">Actualités</div>
+  <div class="rule"></div>
+  <p class="section-sub">Annonces, coulisses studio et événements du collectif.</p>
+
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="news-date">À venir</div>
+      <div class="news-title">Sessions studio pour l'EP « 447 »</div>
+      <p class="news-excerpt">Le collectif est entré en studio pour l'enregistrement des sept titres de l'EP. Suivez les coulisses sur nos réseaux.</p>
+    </div>
+    <div class="news-card">
+      <div class="news-date">À venir</div>
+      <div class="news-title">Ouverture du partenariat officiel</div>
+      <p class="news-excerpt">447 Association ouvre ses offres de partenariat pour accompagner le lancement de l'EP.</p>
+    </div>
+    <div class="news-card">
+      <div class="news-date">À venir</div>
+      <div class="news-title">Soirée de lancement</div>
+      <p class="news-excerpt">Un événement de lancement est en préparation à Kinshasa pour célébrer la sortie de l'EP.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARTENAIRES ===================== -->
+<section id="partenaires">
+  <div class="section-title">Partenaires</div>
+  <div class="rule"></div>
+  <p class="section-sub">Soutenez le collectif 447 et son premier EP. Trois formules de partenariat, ou une offre sur mesure.</p>
+
+  <div class="tiers-grid">
+    <div class="tier-card tier-bronze">
+      <div class="tier-head">BRONZE</div>
+      <ul class="tier-list">
+        <li>• Logo sur les visuels de promotion</li>
+        <li>• Mention dans les remerciements de l'EP</li>
+        <li>• 1 story dédiée</li>
+      </ul>
+    </div>
+    <div class="tier-card tier-argent">
+      <div class="tier-head">ARGENT</div>
+      <ul class="tier-list">
+        <li>• Tout le pack Bronze</li>
+        <li>• Logo sur la pochette de l'EP</li>
+        <li>• Placement produit dans le clip</li>
+        <li>• 3 publications dédiées</li>
+      </ul>
+    </div>
+    <div class="tier-card tier-or">
+      <div class="tier-head">OR</div>
+      <ul class="tier-list">
+        <li>• Tout le pack Argent</li>
+        <li>• Sponsor officiel de l'EP</li>
+        <li>• Intégration à l'événement de lancement</li>
+        <li>• Interview croisée avec le collectif</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="partner-cta">
+    <div class="section-title" style="color:var(--white);">Envie de vous associer à 447 ?</div>
+    <p>Consultez le dossier de partenariat complet ou remplissez le formulaire dédié aux partenaires.</p>
+    <a href="fans-partenaires_1.html" class="btn btn-primary">Devenir partenaire</a>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" style="border-bottom:none;">
+  <div class="section-title">Contact</div>
+  <div class="rule"></div>
+  <p class="section-sub">Une question, une proposition, une envie de collaborer ? Écrivez-nous.</p>
+
+  <div class="contact-grid">
+    <div class="form-card">
+      <form id="contactForm">
+        <div class="field">
+          <label for="c-name">Nom</label>
+          <input type="text" id="c-name" name="name" required placeholder="Votre nom">
+        </div>
+        <div class="field">
+          <label for="c-email">Email</label>
+          <input type="email" id="c-email" name="email" required placeholder="nom@exemple.com">
+        </div>
+        <div class="field">
+          <label for="c-message">Message</label>
+          <textarea id="c-message" name="message" required placeholder="Votre message..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Envoyer le message</button>
+      </form>
+      <div class="confirm-msg" id="contactConfirm">Merci, votre message a bien été envoyé. Nous vous répondrons rapidement.</div>
+    </div>
+
+    <div class="social-card">
+      <h3>Suivez le collectif</h3>
+      <ul class="social-list">
+        <li><a href="https://www.tiktok.com/@447association" target="_blank"><span class="plat">TikTok</span><span class="arrow">→</span></a></li>
+        <li><a href="https://www.instagram.com/447association" target="_blank"><span class="plat">Instagram</span><span class="arrow">→</span></a></li>
+        <li><a href="https://www.youtube.com/@R_R_A4_4_7" target="_blank"><span class="plat">YouTube</span><span class="arrow">→</span></a></li>
+      </ul>
+      <p style="font-size:12.5px; color:#999; margin-top:20px;">Remplace les liens # par les vraies URLs de vos comptes.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  447 Association — Kinshasa, RDC · <span>Une seule voix, plusieurs styles.</span>
+</footer>
+
+<script>
+  // Menu mobile
+  const burger = document.getElementById('burgerBtn');
+  const nav = document.getElementById('mainNav');
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // Compte à rebours EP
+  const RELEASE_DATE = new Date("2026-12-01T00:00:00"); // à ajuster selon la date réelle de sortie
+  function updateCountdown(){
+    const now = new Date();
+    let diff = RELEASE_DATE - now;
+    if(diff < 0) diff = 0;
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff / (1000*60*60)) % 24);
+    const mins = Math.floor((diff / (1000*60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+    document.getElementById('cd-days').textContent = days;
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Formulaire contact (mailto en secours, comme le formulaire partenaires)
+  const CONTACT_GMAIL = "muyajim7@gmail.com";
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('c-name').value;
+    const email = document.getElementById('c-email').value;
+    const message = document.getElementById('c-message').value;
+    const subject = encodeURIComponent(`Message depuis le site — ${name}`);
+    const body = encodeURIComponent(`Nom: ${name}\nEmail: ${email}\nMessage: ${message}`);
+    window.location.href = `mailto:${CONTACT_GMAIL}?subject=${subject}&body=${body}`;
+    this.reset();
+    const c = document.getElementById('contactConfirm');
+    c.classList.add('visible');
+    setTimeout(() => c.classList.remove('visible'), 5000);
+  });
+</script>
+
+</body>
+</html>
